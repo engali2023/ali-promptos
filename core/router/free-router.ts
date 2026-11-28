@@ -10,7 +10,7 @@ export async function routeFreeRequest(input:{key?:string;keys?:Partial<Record<P
  let last='No verified free models available.',attempts=0;
  for(const raw of queue){const candidate=parse(raw);if(!candidate)continue;const {provider,model}=candidate;if(!eligible(provider,model))continue;const key=input.keys?.[provider]||(provider==='openrouter'?input.key:'');if(!key)continue;attempts++;
  try{const headers:Record<string,string>={'Authorization':'Bearer '+key,'Content-Type':'application/json'};if(provider==='openrouter'){headers['HTTP-Referer']='https://github.com/engali2023/ali-promptos';headers['X-Title']='ALI PROMPTOS';}
- const payload={model,messages,stream:false};const r=await fetch(URLS[provider],{method:'POST',headers,body:JSON.stringify(payload),signal:AbortSignal.timeout(30000),cache:'no-store'});const d=await r.json().catch(()=>null);
+ const payload={model,messages:input.messages,stream:false};const r=await fetch(URLS[provider],{method:'POST',headers,body:JSON.stringify(payload),signal:AbortSignal.timeout(30000),cache:'no-store'});const d=await r.json().catch(()=>null);
  if(r.ok){const answer=d?.choices?.[0]?.message?.content;if(typeof answer==='string'&&answer.trim())return {answer,provider,model,attempts};last='Empty response. Trying next eligible model.';continue;}
  if(r.status===401){last='Authentication failed for '+provider+'. Check that provider key.';continue;}
  if(r.status===402){last='Provider billing restriction; skipping.';continue;}
