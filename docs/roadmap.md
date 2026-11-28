@@ -1,29 +1,29 @@
 # Development roadmap
 
 ## Phase 1 — foundation
-- [x] GitHub project scaffold and initial dashboard
-- [x] Provider types and API endpoint skeletons
-- [x] Provider credential test route
-- [x] Provider catalog discovery route
-- [x] CI workflow
+- [x] GitHub project scaffold and dashboard
+- [x] Provider API test and catalog discovery prototypes
+- [x] CI workflow scaffold
 
-## Phase 2 — provider controls (prototype)
-- [x] UI wired to test and catalog routes
-- [ ] Authenticated user sessions
-- [ ] Encrypted credential vault and deletion/rotation
-- [ ] Strictly verified free model catalog
-- [ ] Provider adapters and normalized chat requests
-- [ ] Runtime eligibility enforcement and test coverage
+## Phase 2 — ephemeral BYOK provider controls
+- [x] Temporary in-memory key inputs (prototype)
+- [ ] Provider-specific adapters and normalized chat requests
+- [ ] Strict free eligibility verification (catalog/price checks fail closed)
+- [ ] Provider connection and adapter tests
 
-## Phase 3 — agent runtime
-- [ ] Chat completion streaming
-- [ ] Task planner and bounded execution
-- [ ] Routing and automatic failover
-- [ ] Tool permissions, execution monitoring, and audit controls
+## Phase 3 — free-only runtime
+- [x] Initial chat endpoint and UI
+- [x] Experimental bounded failover
+- [ ] Streaming responses
+- [ ] Robust retry/cooldown and routing telemetry (secret redaction)
+- [ ] Task planner and bounded agent execution
+- [ ] Tool permissions and execution monitoring
 
 ## Phase 4 — product features
 - [ ] Prompt Lab
 - [ ] Model comparison playground
-- [ ] History and persistent workspace
+- [ ] Optional user-controlled conversation history (no key storage)
 - [ ] Multilingual RTL/LTR UX
 - [ ] Deployment configuration
+
+**Credential policy:** keys are session-only, never persisted, and removed when the session is cleared/reloaded. No key vault or account system is planned.
