@@ -1,13 +1,14 @@
-# Security checklist
+# Security checklist — ephemeral BYOK
 
-- [ ] Server-side secret handling only
-- [ ] Encrypt persisted secrets at rest
-- [ ] Secret redaction in logs, telemetry, errors and client responses
-- [ ] Key deletion and rotation
-- [ ] Validate provider/model identifiers
-- [ ] Verify free eligibility before every execution/fallback
-- [ ] Block paid, unknown pricing, billing-required models
-- [ ] Request limits, timeouts and bounded retries
-- [ ] Security and provider adapter tests
+- [x] Keys are not persisted in a database, file, or repository.
+- [ ] Keep keys out of prompts, logs, telemetry, errors, and client-visible server traces.
+- [ ] Validate provider and model identifiers server-side.
+- [ ] Verify free eligibility before execution/fallback; fail closed when unknown.
+- [ ] Block paid, unknown-pricing, billing-required models.
+- [ ] Timeouts, request limits and bounded retries.
+- [ ] Security and provider adapter tests.
 
-Do not place real API keys in source code or repository files.
+## Key handling model
+Users paste their own API key for a session. The application sends it only as a request credential to the selected provider via server-side proxy routes. It is never stored or intentionally logged. UI clear/reload drops the client-held key.
+
+Do not place real API keys in source code or repository files. Keys should not be passed into model prompts or tool output.
